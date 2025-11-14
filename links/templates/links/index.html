@@ -1,0 +1,26 @@
+{% extends 'links/_base.html' %}
+
+
+ {% block title %} Link Home page {% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-8">
+    <h1 class="text-4xl font-bold text-gray-800 mb-4">{{ title }}</h1>
+    <h3 class="text-xl text-gray-600 mb-6">{{ welcome_message }}</h3>
+
+    <ul class="space-y-4 ">
+        {% for link in links %}
+        <li class="bg-gray-300 shadow-sm rounded-md p-4  hover:shadow-md transition py-4 gap-3">
+            <a  href="{{ link.url }}" class="text-blue-600 font-semibold hover:underline">
+                {{ link.name }}
+            </a>
+            <p class="text-sm text-gray-500 mt-1">{{ link.url }}</p>
+            <a target="_blank" href="{% url 'root_link' link.slug %}" class="text-gray-700 mt-2">{{ link.slug }}</a>
+            <button class="mt-3  px-3 py-1 rounded ">
+          Clicks {{ link.clicks }} 
+           </button>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

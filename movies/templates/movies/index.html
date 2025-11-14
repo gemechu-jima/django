@@ -1,0 +1,27 @@
+{% extends "movies/_base.html" %}
+
+{% block title %}
+  {{ title }}
+{% endblock %}
+
+{% block content %}
+  <div class="max-w-3xl mx-auto px-4 py-8">
+    <h2 class="text-3xl font-bold text-indigo-600 mb-4">Fans of Movies</h2>
+    <h3 class="text-xl font-semibold text-gray-800 mb-2">{{ title }}</h3>
+    <p class="text-gray-600 mb-6">{{ welcome_message }}</p>
+
+    <ul class="space-y-2">
+      {% for movie in movies %}
+         <li>
+      <a href="{% url 'movie_detail' movie.pk %}" 
+      class="block bg-white shadow-sm rounded-md p-4 border border-gray-200 hover:bg-gray-50 transition">
+        <span class="font-medium text-gray-900">{{ movie.title }}</span> —
+        <span class="text-sm text-gray-500">{{ movie.genre }}</span> —
+        <span class="text-sm text-gray-400">{{ movie.release_date }}</span>
+      </a>
+    </li>
+
+      {% endfor %}
+    </ul>
+  </div>
+{% endblock %}

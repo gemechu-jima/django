@@ -1,0 +1,23 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{% static 'css/dist/styles.css' %}" rel="stylesheet">
+    <title>
+   {% block title %} Link  {% endblock %}
+
+    </title>
+</head>
+<body>
+
+    <div class="nav bg-amber-800 p-4 text-white gap-5  flex w-[60%] justify-center mx-auto">
+        <a href="{% url 'home' %}" class="hover:underline">Home</a>
+        <a href="" class="hover:underline">Links</a>
+        <a href="{% url 'create_link' %}" class="hover:underline">Create Link</a>
+    </div>
+    {% block content %}
+    ...
+    {% endblock %}
+</body>
+</html>
