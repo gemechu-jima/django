@@ -1,19 +1,31 @@
 {% extends 'links/_base.html' %}
 
-
- {% block title %} Link Home page {% endblock %}
+{% block title %}Link Home Page{% endblock %}
 
 {% block content %}
 <h1 class="text-4xl font-bold text-gray-800 mb-4">Create new Link</h1>
-<form action='' method='POST' class="max-w-3xl mx-auto px-4 py-8">
+<form action="{% url 'create_link' %}" method="POST" class="max-w-3xl mx-auto px-4 py-8">
     {% csrf_token %}
-    {{ form.as_p }}
-    <button class="bg-blue-600 cursor-pointer px-4 py-2 rounded-md hover:bg-blue-700 transition">Create Link</button>
+    {{ form.non_field_errors }}
+
+    <div class="mb-4">
+        <label class="block text-sm font-medium text-gray-700">{{ form.name.label }}</label>
+        {{ form.name }}
+        {{ form.name.errors }}
+    </div>
+
+    <div class="mb-4">
+        <label class="block text-sm font-medium text-gray-700">{{ form.url.label }}</label>
+        {{ form.url }}
+        {{ form.url.errors }}
+    </div>
+
+    <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700">{{ form.slug.label }}</label>
+        {{ form.slug }}
+        {{ form.slug.errors }}
+    </div>
+
+    <button type="submit" class="bg-blue-600 cursor-pointer px-4 py-2 rounded-md hover:bg-blue-700 transition">Create Link</button>
 </form>
 {% endblock %}
-
-
-{% comment %} <input type="text" placeholder="Enter Link Name" class="w-full border border-gray-300 rounded-md px-4 py-2 mb-4">
-    <input type="text" placeholder="Enter Link URL" class="w-full border border-gray-300 rounded-md px-4 py-2 mb-4">
-    <input type="text" placeholder="Enter Link Slug" class="w-full border border-gray-300 rounded-md px-4 py-2 mb-6">
-    <input type="text" placeholder="Enter Link Description" class="w-full border border-gray-300 rounded-md px-4 py-2 mb-6"> {% endcomment %}
